@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Asif ❤️ Diya Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold:#d4af37;
+    --ivory:#fdfaf6;
+    --green:#1b4332;
+}
+
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:var(--ivory);
+}
+
+/* NAV */
+nav {
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(0,0,0,0.6);
+    padding:12px;
+    text-align:center;
+    z-index:1000;
+}
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+nav a.active {
+    color:var(--gold);
+}
+
+/* HERO */
+header {
+    height:100vh;
+    background:url('cover.jpg') no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    position:relative;
+}
+header::before {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+.hero {position:relative; z-index:2;}
+
+/* GOLD SHIMMER */
+.gold-text {
+    font-family:'Cinzel',serif;
+    font-size:3em;
+    background:linear-gradient(90deg,var(--gold),#fff8dc,var(--gold));
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer {
+    to {background-position:200% center;}
+}
+
+/* SECTION */
+.section {
+    padding:80px 20px;
+    text-align:center;
+}
+
+/* DIVIDER */
+.divider {
+    width:120px;
+    height:2px;
+    margin:40px auto;
+    background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+
+/* CARD */
+.card {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    max-width:500px;
+    margin:auto;
+}
+
+/* COUNTDOWN */
+#countdown span {
+    margin:10px;
+    font-size:1.4em;
+    color:var(--green);
+}
+
+/* MAP */
+iframe {
+    width:100%;
+    max-width:600px;
+    height:300px;
+    border-radius:15px;
+    border:none;
+}
+
+/* GALLERY */
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    max-width:1200px;
+    margin:auto;
+}
+.gallery img {
+    width:100%;
+    border-radius:15px;
+    cursor:zoom-in;
+}
+
+/* LIGHTBOX */
+#lightbox {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+#lightbox img {
+    max-width:90%;
+}
+
+/* BUTTON */
+.btn {
+    padding:10px 20px;
+    background:var(--green);
+    color:white;
+    border-radius:20px;
+    text-decoration:none;
+}
+
+/* FOOTER */
+footer {
+    background:var(--green);
+    color:white;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#event">Event</a>
+<a href="#invite">Invitation</a>
+<a href="#blessings">Blessings</a>
+<a href="#gallery">Gallery</a>
+</nav>
+
+<header id="home">
+<div class="hero">
+<p>They are getting married</p>
+<h1 class="gold-text">Asif ❤️ Diya</h1>
+<p>24 May 2026</p>
+</div>
+</header>
+
+<section id="event" class="section">
+<div class="card">
+<h2>🕌 Nikah Ceremony</h2>
+<p>24 May 2026 | 11:30 AM</p>
+
+<iframe src="https://maps.google.com/maps?q=C.%20Kesavan%20Memorial%20Townhall%20Kollam&output=embed"></iframe>
+
+<br><br>
+
+<a class="btn" target="_blank"
+href="https://www.google.com/calendar/render?action=TEMPLATE&text=Asif+Diya+Wedding&dates=20260524T060000Z/20260524T080000Z&location=Kollam">
+Add to Calendar
+</a>
+
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INVITATION -->
+<section id="invite" class="section">
+<h2>With Love 💌</h2>
+<p>
+With hearts full of joy and gratitude,  
+they invite you to celebrate the beginning of their beautiful journey together.
+</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLESSINGS -->
+<section id="blessings" class="section">
+<h2>Your Presence Matters ❤️</h2>
+<p>
+Your presence and blessings will make their day even more special.  
+They look forward to celebrating this joyful occasion with you.
+</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+<h2>Countdown</h2>
+<div id="countdown"></div>
+</section>
+
+<div class="divider"></div>
+
+<section id="gallery" class="section">
+<h2>Our Moments 📸</h2>
+<div class="gallery">
+<img loading="lazy" src="cover.jpg" onclick="openLightbox(this)">
+<img loading="lazy" src="photo2.jpg" onclick="openLightbox(this)">
+<img loading="lazy" src="photo3.jpg" onclick="openLightbox(this)">
+<img loading="lazy" src="photo4.jpg" onclick="openLightbox(this)">
+<img loading="lazy" src="photo5.jpg" onclick="openLightbox(this)">
+<img loading="lazy" src="photo6.jpg" onclick="openLightbox(this)">
+</div>
+</section>
+
+<div id="lightbox" onclick="this.style.display='none'">
+<img id="lightbox-img">
+</div>
+
+<footer>Made with ❤️</footer>
+
+<script>
+// COUNTDOWN FIX
+const target = new Date("May 24, 2026 11:30:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const diff = target - now;
+
+if(diff <= 0){
+document.getElementById("countdown").innerHTML = "🎉";
+return;
+}
+
+const d = Math.floor(diff/(1000*60*60*24));
+const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m = Math.floor((diff%(1000*60*60))/(1000*60));
+const s = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+`<span>${d}d</span>
+ <span>${h}h</span>
+ <span>${m}m</span>
+ <span>${s}s</span>`;
+},1000);
+
+// LIGHTBOX
+function openLightbox(img){
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lightbox-img");
+
+lb.style.display="flex";
+lbImg.src = img.src;
+}
+</script>
+
+</body>
+</html>
